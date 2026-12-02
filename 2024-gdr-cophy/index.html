@@ -6,21 +6,27 @@
 <script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
 <link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
 <link href="../site_libs/quarto-html/light-border.css" rel="stylesheet">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-065a5179aebd64318d7ea99d77b64a9e.css" rel="stylesheet" id="quarto-text-highlighting-styles"><meta charset="utf-8">
-  <meta name="generator" content="quarto-1.8.25">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-5de16f5e46225c21e2daa90d340bf64f.css" rel="stylesheet" id="quarto-text-highlighting-styles"><meta charset="utf-8">
+  <meta name="generator" content="quarto-1.11.9">
 
   <meta name="author" content="Pierre Chanial, Wassim Kabalan, Simon Biquart">
   <title>FURAX: a modular JAX toolbox for solving inverse problems in science</title>
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, minimal-ui">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link rel="stylesheet" href="../site_libs/revealjs/dist/reset.css">
   <link rel="stylesheet" href="../site_libs/revealjs/dist/reveal.css">
   <style>
-    code{white-space: pre-wrap;}
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
     span.smallcaps{font-variant: small-caps;}
-    div.columns{display: flex; gap: min(4vw, 1.5em);}
-    div.column{flex: auto; overflow-x: auto;}
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
     div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
     ul.task-list{list-style: none;}
     ul.task-list li input[type="checkbox"] {
@@ -95,7 +101,7 @@
     code span.vs { color: #032f62; } /* VerbatimString */
     code span.wa { color: #ff5555; } /* Warning */
   </style>
-  <link rel="stylesheet" href="../site_libs/revealjs/dist/theme/quarto-c83e2e70124e86ab1a3c4850193b90e3.css">
+  <link rel="stylesheet" href="../site_libs/revealjs/dist/theme/quarto-35a79b040786a4273c5a72b2969f8246.css">
   <link href="../site_libs/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
   <link href="../site_libs/revealjs/plugin/reveal-menu/menu.css" rel="stylesheet">
   <link href="../site_libs/revealjs/plugin/reveal-menu/quarto-menu.css" rel="stylesheet">
@@ -197,7 +203,7 @@
   <p class="author">Pierre Chanial, Wassim Kabalan, Simon Biquart</p>
   <div style=""></div>
 <div style="margin-top: 20px; text-align: center;align-items: bottom;">
-  <div style="display: flex; justify-content: space-around; align-items: center; layout-valign=" middle"=""> <img src="assets/Logos/Furax_logo_transparent.png" style="width: 25%;"> <img src="assets/Logos/JaxLogo.png" style="width: 15%;"> <img src="assets/Logos/Python.png" style="width: 20%;"> </div><br>
+  <div style="display: flex; justify-content: space-around; align-items: center; layout-valign=" middle"=""> <img src="assets/Logos/furax_logo.svg" style="width: 19%;"> <img src="assets/Logos/JaxLogo.png" style="width: 15%;"> <img src="assets/Logos/Python.png" style="width: 20%;"> </div><br>
   <div style="display: flex; justify-content: space-around; align-items: center; layout-valign=" middle"=""> <img src="assets/Logos/APC.png" style="width: 15%;"> <img src="assets/Logos/scipol.png" style="width: 15%;"> <img src="assets/Logos/ERC.svg" style="width: 15%;"> <img src="assets/Logos/CNRS.svg" style="width: 15%;"> </div>
 </div>
 
@@ -243,17 +249,17 @@
 <h2>FURAX PyTrees</h2>
 <p><br> <br></p>
 <p>FURAX relies on PyTrees to represent the data. For example, for component separation analysis, we can write the generalized sky as a nested PyTree</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a></a>sky <span class="op">=</span> {</span>
-<span id="cb1-2"><a></a>  <span class="st">'cmb'</span>: HealpixLandscape(NSIDE, <span class="st">'IQU'</span>).normal(key1),</span>
-<span id="cb1-3"><a></a>  <span class="st">'dust'</span>: HealpixLandscape(NSIDE, <span class="st">'IQU'</span>).normal(key2),</span>
-<span id="cb1-4"><a></a>  <span class="st">'synchrotron'</span>: HealpixLandscape(NSIDE, <span class="st">'IQU'</span>).normal(key3),</span>
-<span id="cb1-5"><a></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a aria-label="1"></a>sky <span class="op">=</span> {</span>
+<span id="cb1-2"><a aria-label="2"></a>  <span class="st">'cmb'</span>: HealpixLandscape(NSIDE, <span class="st">'IQU'</span>).normal(key1),</span>
+<span id="cb1-3"><a aria-label="3"></a>  <span class="st">'dust'</span>: HealpixLandscape(NSIDE, <span class="st">'IQU'</span>).normal(key2),</span>
+<span id="cb1-4"><a aria-label="4"></a>  <span class="st">'synchrotron'</span>: HealpixLandscape(NSIDE, <span class="st">'IQU'</span>).normal(key3),</span>
+<span id="cb1-5"><a aria-label="5"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p><code>HealpixLandscape(NSIDE, 'IQU')</code> returns an instance of <code>StokesIQUPyTree</code>, which has the attributes <code>i</code>, <code>q</code> and <code>u</code> that store the JAX arrays of the Stokes components.</p>
 <p>Also available are <code>StokesIPyTree</code>, <code>StokesQUPyTree</code> and <code>StokesIQUVPyTree</code>.</p>
 <p><br></p>
 <p>PyTree are then used by the FURAX Operators:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a></a><span class="co"># Given an acquisition H:</span></span>
-<span id="cb2-2"><a></a>tod <span class="op">=</span> H(sky)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a aria-label="1"></a><span class="co"># Given an acquisition H:</span></span>
+<span id="cb2-2"><a aria-label="2"></a>tod <span class="op">=</span> H(sky)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
 <section id="furax-operators" class="slide level2">
 <h2>FURAX Operators</h2>
@@ -498,14 +504,14 @@
 <h2>Dead Code Elimination (DCE)</h2>
 <div class="columns">
 <div class="column" style="width:50%;">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a></a><span class="im">import</span> jax</span>
-<span id="cb3-2"><a></a><span class="im">import</span> jax.numpy <span class="im">as</span> jnp</span>
-<span id="cb3-3"><a></a></span>
-<span id="cb3-4"><a></a><span class="at">@jax.jit</span></span>
-<span id="cb3-5"><a></a><span class="kw">def</span> func_dce(x):</span>
-<span id="cb3-6"><a></a>    unused <span class="op">=</span> jnp.sin(x)</span>
-<span id="cb3-7"><a></a>    y <span class="op">=</span> jnp.exp(x)</span>
-<span id="cb3-8"><a></a>    <span class="cf">return</span> y[<span class="dv">0</span>]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a aria-label="1"></a><span class="im">import</span> jax</span>
+<span id="cb3-2"><a aria-label="2"></a><span class="im">import</span> jax.numpy <span class="im">as</span> jnp</span>
+<span id="cb3-3"><a aria-label="3"></a></span>
+<span id="cb3-4"><a aria-label="4"></a><span class="at">@jax.jit</span></span>
+<span id="cb3-5"><a aria-label="5"></a><span class="kw">def</span> func_dce(x):</span>
+<span id="cb3-6"><a aria-label="6"></a>    unused <span class="op">=</span> jnp.sin(x)</span>
+<span id="cb3-7"><a aria-label="7"></a>    y <span class="op">=</span> jnp.exp(x)</span>
+<span id="cb3-8"><a aria-label="8"></a>    <span class="cf">return</span> y[<span class="dv">0</span>]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="fragment" data-fragment-index="1">
 <div class="quarto-figure quarto-figure-center">
 <figure>
@@ -516,14 +522,14 @@
 </div>
 </div><div class="column" style="width:50%;">
 <div class="fragment" data-fragment-index="2">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a></a><span class="im">import</span> jax</span>
-<span id="cb4-2"><a></a><span class="im">import</span> jax.numpy <span class="im">as</span> jnp</span>
-<span id="cb4-3"><a></a></span>
-<span id="cb4-4"><a></a><span class="at">@jax.jit</span></span>
-<span id="cb4-5"><a></a><span class="kw">def</span> func_full(x):</span>
-<span id="cb4-6"><a></a>    <span class="cf">return</span> jnp.exp(x)</span>
-<span id="cb4-7"><a></a></span>
-<span id="cb4-8"><a></a></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a aria-label="1"></a><span class="im">import</span> jax</span>
+<span id="cb4-2"><a aria-label="2"></a><span class="im">import</span> jax.numpy <span class="im">as</span> jnp</span>
+<span id="cb4-3"><a aria-label="3"></a></span>
+<span id="cb4-4"><a aria-label="4"></a><span class="at">@jax.jit</span></span>
+<span id="cb4-5"><a aria-label="5"></a><span class="kw">def</span> func_full(x):</span>
+<span id="cb4-6"><a aria-label="6"></a>    <span class="cf">return</span> jnp.exp(x)</span>
+<span id="cb4-7"><a aria-label="7"></a></span>
+<span id="cb4-8"><a aria-label="8"></a></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <div class="fragment" data-fragment-index="3">
 <div class="quarto-figure quarto-figure-center">
@@ -539,14 +545,14 @@
 <h2>XLA Common Subexpression Elimination (CSE)</h2>
 <div class="columns">
 <div class="column" style="width:50%;">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a></a><span class="im">import</span> jax</span>
-<span id="cb5-2"><a></a><span class="im">import</span> jax.numpy <span class="im">as</span> jnp</span>
-<span id="cb5-3"><a></a></span>
-<span id="cb5-4"><a></a><span class="at">@jax.jit</span></span>
-<span id="cb5-5"><a></a><span class="kw">def</span> func_cse(theta):</span>
-<span id="cb5-6"><a></a>    a <span class="op">=</span> jnp.sin(theta)</span>
-<span id="cb5-7"><a></a>    b <span class="op">=</span> jnp.sin(theta) <span class="op">+</span> <span class="dv">1</span></span>
-<span id="cb5-8"><a></a>    <span class="cf">return</span> a <span class="op">+</span> b</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a aria-label="1"></a><span class="im">import</span> jax</span>
+<span id="cb5-2"><a aria-label="2"></a><span class="im">import</span> jax.numpy <span class="im">as</span> jnp</span>
+<span id="cb5-3"><a aria-label="3"></a></span>
+<span id="cb5-4"><a aria-label="4"></a><span class="at">@jax.jit</span></span>
+<span id="cb5-5"><a aria-label="5"></a><span class="kw">def</span> func_cse(theta):</span>
+<span id="cb5-6"><a aria-label="6"></a>    a <span class="op">=</span> jnp.sin(theta)</span>
+<span id="cb5-7"><a aria-label="7"></a>    b <span class="op">=</span> jnp.sin(theta) <span class="op">+</span> <span class="dv">1</span></span>
+<span id="cb5-8"><a aria-label="8"></a>    <span class="cf">return</span> a <span class="op">+</span> b</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="fragment" data-fragment-index="2">
 <div class="solutionbox">
 <div class="solutionbox-header" style="font-size: 22px;">
@@ -587,17 +593,17 @@
 <img data-src="assets/jax-compilation-chain-with-furax.png" style="width:120.0%" class="r-stretch quarto-figure-center"><p class="caption">From the Python code to the GPU-native code</p></section>
 <section id="furax-algebraic-reductions-composition-of-rotations" class="slide level2">
 <h2>FURAX Algebraic Reductions: Composition of Rotations</h2>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a></a><span class="im">import</span> jax</span>
-<span id="cb6-2"><a></a><span class="im">import</span> jax.numpy <span class="im">as</span> jnp</span>
-<span id="cb6-3"><a></a></span>
-<span id="cb6-4"><a></a><span class="kw">def</span> rot(x, y, theta):</span>
-<span id="cb6-5"><a></a>    rotated_x <span class="op">=</span> x <span class="op">*</span> jnp.cos(theta) <span class="op">-</span> y <span class="op">*</span> jnp.sin(theta)</span>
-<span id="cb6-6"><a></a>    rotated_y <span class="op">=</span> x <span class="op">*</span> jnp.sin(theta) <span class="op">+</span> y <span class="op">*</span> jnp.cos(theta)</span>
-<span id="cb6-7"><a></a>    <span class="cf">return</span> rotated_x, rotated_y</span>
-<span id="cb6-8"><a></a></span>
-<span id="cb6-9"><a></a><span class="at">@jax.jit</span></span>
-<span id="cb6-10"><a></a><span class="kw">def</span> func(x, y, theta1, theta2):</span>
-<span id="cb6-11"><a></a>    <span class="cf">return</span> rot(x, y, theta<span class="op">=</span>theta1 <span class="op">+</span> theta2)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a aria-label="1"></a><span class="im">import</span> jax</span>
+<span id="cb6-2"><a aria-label="2"></a><span class="im">import</span> jax.numpy <span class="im">as</span> jnp</span>
+<span id="cb6-3"><a aria-label="3"></a></span>
+<span id="cb6-4"><a aria-label="4"></a><span class="kw">def</span> rot(x, y, theta):</span>
+<span id="cb6-5"><a aria-label="5"></a>    rotated_x <span class="op">=</span> x <span class="op">*</span> jnp.cos(theta) <span class="op">-</span> y <span class="op">*</span> jnp.sin(theta)</span>
+<span id="cb6-6"><a aria-label="6"></a>    rotated_y <span class="op">=</span> x <span class="op">*</span> jnp.sin(theta) <span class="op">+</span> y <span class="op">*</span> jnp.cos(theta)</span>
+<span id="cb6-7"><a aria-label="7"></a>    <span class="cf">return</span> rotated_x, rotated_y</span>
+<span id="cb6-8"><a aria-label="8"></a></span>
+<span id="cb6-9"><a aria-label="9"></a><span class="at">@jax.jit</span></span>
+<span id="cb6-10"><a aria-label="10"></a><span class="kw">def</span> func(x, y, theta1, theta2):</span>
+<span id="cb6-11"><a aria-label="11"></a>    <span class="cf">return</span> rot(x, y, theta<span class="op">=</span>theta1 <span class="op">+</span> theta2)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="fragment" data-fragment-index="1">
 <div class="quarto-figure quarto-figure-center">
 <figure>
@@ -609,18 +615,18 @@
 </section>
 <section id="furax-algebraic-reductions-composition-of-rotations-1" class="slide level2">
 <h2>FURAX Algebraic Reductions: Composition of Rotations</h2>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a></a><span class="im">import</span> jax</span>
-<span id="cb7-2"><a></a><span class="im">import</span> jax.numpy <span class="im">as</span> jnp</span>
-<span id="cb7-3"><a></a></span>
-<span id="cb7-4"><a></a><span class="kw">def</span> rot(x, y, theta):</span>
-<span id="cb7-5"><a></a>    rotated_x <span class="op">=</span> x <span class="op">*</span> jnp.cos(theta) <span class="op">-</span> y <span class="op">*</span> jnp.sin(theta)</span>
-<span id="cb7-6"><a></a>    rotated_y <span class="op">=</span> x <span class="op">*</span> jnp.sin(theta) <span class="op">+</span> y <span class="op">*</span> jnp.cos(theta)</span>
-<span id="cb7-7"><a></a>    <span class="cf">return</span> rotated_x, rotated_y</span>
-<span id="cb7-8"><a></a></span>
-<span id="cb7-9"><a></a><span class="at">@jax.jit</span></span>
-<span id="cb7-10"><a></a><span class="kw">def</span> func(x, y, theta1, theta2):</span>
-<span id="cb7-11"><a></a>    x, y <span class="op">=</span> rot(x, y, theta<span class="op">=</span>theta1)</span>
-<span id="cb7-12"><a></a>    <span class="cf">return</span> rot(x, y, theta<span class="op">=</span>theta2)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a aria-label="1"></a><span class="im">import</span> jax</span>
+<span id="cb7-2"><a aria-label="2"></a><span class="im">import</span> jax.numpy <span class="im">as</span> jnp</span>
+<span id="cb7-3"><a aria-label="3"></a></span>
+<span id="cb7-4"><a aria-label="4"></a><span class="kw">def</span> rot(x, y, theta):</span>
+<span id="cb7-5"><a aria-label="5"></a>    rotated_x <span class="op">=</span> x <span class="op">*</span> jnp.cos(theta) <span class="op">-</span> y <span class="op">*</span> jnp.sin(theta)</span>
+<span id="cb7-6"><a aria-label="6"></a>    rotated_y <span class="op">=</span> x <span class="op">*</span> jnp.sin(theta) <span class="op">+</span> y <span class="op">*</span> jnp.cos(theta)</span>
+<span id="cb7-7"><a aria-label="7"></a>    <span class="cf">return</span> rotated_x, rotated_y</span>
+<span id="cb7-8"><a aria-label="8"></a></span>
+<span id="cb7-9"><a aria-label="9"></a><span class="at">@jax.jit</span></span>
+<span id="cb7-10"><a aria-label="10"></a><span class="kw">def</span> func(x, y, theta1, theta2):</span>
+<span id="cb7-11"><a aria-label="11"></a>    x, y <span class="op">=</span> rot(x, y, theta<span class="op">=</span>theta1)</span>
+<span id="cb7-12"><a aria-label="12"></a>    <span class="cf">return</span> rot(x, y, theta<span class="op">=</span>theta2)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="fragment" data-fragment-index="1">
 <div class="quarto-figure quarto-figure-center">
 <figure>
@@ -787,9 +793,9 @@ d_{\nu, i, t} = \int_{\textrm{BP}_\nu} d\nu' \mathbf{M}^{(\gamma)}_{\nu', i, t, 
 </div>
 </div></div>
 <h3 id="furax-example">Furax example</h3>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a></a>h <span class="op">=</span> bandpass <span class="op">@</span> pol <span class="op">@</span> rot <span class="op">@</span> hwp <span class="op">@</span> proj <span class="op">@</span> mixing</span>
-<span id="cb8-2"><a></a>tod <span class="op">=</span> h(sky)</span>
-<span id="cb8-3"><a></a>solution <span class="op">=</span> ((h.T <span class="op">@</span> invN <span class="op">@</span> h).I <span class="op">@</span> h.T <span class="op">@</span> invN)(gap_fill(key, tod))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a aria-label="1"></a>h <span class="op">=</span> bandpass <span class="op">@</span> pol <span class="op">@</span> rot <span class="op">@</span> hwp <span class="op">@</span> proj <span class="op">@</span> mixing</span>
+<span id="cb8-2"><a aria-label="2"></a>tod <span class="op">=</span> h(sky)</span>
+<span id="cb8-3"><a aria-label="3"></a>solution <span class="op">=</span> ((h.T <span class="op">@</span> invN <span class="op">@</span> h).I <span class="op">@</span> h.T <span class="op">@</span> invN)(gap_fill(key, tod))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div style="color: gray; font-size: 16px">
 <p>Credit: Simon Biquart</p>
 </div>
@@ -799,14 +805,14 @@ d_{\nu, i, t} = \int_{\textrm{BP}_\nu} d\nu' \mathbf{M}^{(\gamma)}_{\nu', i, t, 
 <div class="columns">
 <div class="column" style="width:60%;">
 <p><br></p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a></a>polarizer <span class="op">=</span> LinearPolarizerOperator.create(detector_angles)</span>
-<span id="cb9-2"><a></a>hwp <span class="op">=</span> HWPOperator.create(hwp_angles)</span>
-<span id="cb9-3"><a></a>rotation <span class="op">=</span> QURotationOperator.create(telescope_angle)</span>
-<span id="cb9-4"><a></a>sampling <span class="op">=</span> SamplingOperator(pixel_indices)</span>
-<span id="cb9-5"><a></a>h <span class="op">=</span> polarizer <span class="op">@</span> hwp <span class="op">@</span> rotation <span class="op">@</span> sampling</span>
-<span id="cb9-6"><a></a>invN <span class="op">=</span> SymmetricBandToeplitzOperator(noise_correlations)</span>
-<span id="cb9-7"><a></a>L <span class="op">=</span> (h.T <span class="op">@</span> invN <span class="op">@</span> h).I <span class="op">@</span> h.T <span class="op">@</span> invN</span>
-<span id="cb9-8"><a></a>estimate <span class="op">=</span> L(data)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a aria-label="1"></a>polarizer <span class="op">=</span> LinearPolarizerOperator.create(detector_angles)</span>
+<span id="cb9-2"><a aria-label="2"></a>hwp <span class="op">=</span> HWPOperator.create(hwp_angles)</span>
+<span id="cb9-3"><a aria-label="3"></a>rotation <span class="op">=</span> QURotationOperator.create(telescope_angle)</span>
+<span id="cb9-4"><a aria-label="4"></a>sampling <span class="op">=</span> SamplingOperator(pixel_indices)</span>
+<span id="cb9-5"><a aria-label="5"></a>h <span class="op">=</span> polarizer <span class="op">@</span> hwp <span class="op">@</span> rotation <span class="op">@</span> sampling</span>
+<span id="cb9-6"><a aria-label="6"></a>invN <span class="op">=</span> SymmetricBandToeplitzOperator(noise_correlations)</span>
+<span id="cb9-7"><a aria-label="7"></a>L <span class="op">=</span> (h.T <span class="op">@</span> invN <span class="op">@</span> h).I <span class="op">@</span> h.T <span class="op">@</span> invN</span>
+<span id="cb9-8"><a aria-label="8"></a>estimate <span class="op">=</span> L(data)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p><br> <br> <br></p>
 <div class="solutionbox">
 <div class="solutionbox-header" style="font-size: 22px;">
@@ -865,8 +871,8 @@ d_{\nu, i, t} = \int_{\textrm{BP}_\nu} d\nu' \mathbf{M}^{(\gamma)}_{\nu', i, t, 
 <li>Takes into account the transmission and reflection of the incident electromagnetic field at the layers boundaries</li>
 </ul>
 <h4 id="furax-modeling">Furax modeling</h4>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a></a>h <span class="op">=</span> pol <span class="op">@</span> bandpass <span class="op">@</span> hwp <span class="op">@</span> mixing_matrix <span class="op">@</span> projection</span>
-<span id="cb10-2"><a></a>sol <span class="op">=</span> ((h.T <span class="op">@</span> h).I <span class="op">@</span> h.T)(tod)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a aria-label="1"></a>h <span class="op">=</span> pol <span class="op">@</span> bandpass <span class="op">@</span> hwp <span class="op">@</span> mixing_matrix <span class="op">@</span> projection</span>
+<span id="cb10-2"><a aria-label="2"></a>sol <span class="op">=</span> ((h.T <span class="op">@</span> h).I <span class="op">@</span> h.T)(tod)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div style="color: gray; font-size: 16px">
 <p>Credit: Ema Tsang King Sang</p>
 </div>
@@ -998,38 +1004,38 @@ d_{\nu, i, t} = \int_{\textrm{BP}_\nu} d\nu' \mathbf{M}^{(\gamma)}_{\nu', i, t, 
 <div class="column" style="width:50%;">
 <div class="fragment" data-fragment-index="1">
 <h4 id="creating-a-mixing-matrix-operator-for-sed-evaluation">Creating a Mixing Matrix Operator for SED evaluation</h4>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a></a><span class="im">from</span> furax.seds <span class="im">import</span> <span class="op">\</span></span>
-<span id="cb11-2"><a></a>  CMBOperator,DustOperator, SynchrotronOperator</span>
-<span id="cb11-3"><a></a></span>
-<span id="cb11-4"><a></a><span class="kw">def</span> make_A(TEMP_D , BETA_D , BETA_S):</span>
-<span id="cb11-5"><a></a>  cmb <span class="op">=</span> CMBOperator(nu, in_structure)</span>
-<span id="cb11-6"><a></a>  dust <span class="op">=</span> DustOperator(nu , TEMP_D , BETA_D)</span>
-<span id="cb11-7"><a></a>  synchrotron <span class="op">=</span> SynchrotronOperator(nu , BETA_S)</span>
-<span id="cb11-8"><a></a></span>
-<span id="cb11-9"><a></a>  mixed_sed <span class="op">=</span> BlockRowOperator({</span>
-<span id="cb11-10"><a></a>          <span class="st">'cmb'</span>: cmb,</span>
-<span id="cb11-11"><a></a>          <span class="st">'dust'</span>: dust,</span>
-<span id="cb11-12"><a></a>          <span class="st">'synchrotron'</span>: synchrotron,</span>
-<span id="cb11-13"><a></a>      })</span>
-<span id="cb11-14"><a></a>  <span class="cf">return</span> mixed_sed</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a aria-label="1"></a><span class="im">from</span> furax.seds <span class="im">import</span> <span class="op">\</span></span>
+<span id="cb11-2"><a aria-label="2"></a>  CMBOperator,DustOperator, SynchrotronOperator</span>
+<span id="cb11-3"><a aria-label="3"></a></span>
+<span id="cb11-4"><a aria-label="4"></a><span class="kw">def</span> make_A(TEMP_D , BETA_D , BETA_S):</span>
+<span id="cb11-5"><a aria-label="5"></a>  cmb <span class="op">=</span> CMBOperator(nu, in_structure)</span>
+<span id="cb11-6"><a aria-label="6"></a>  dust <span class="op">=</span> DustOperator(nu , TEMP_D , BETA_D)</span>
+<span id="cb11-7"><a aria-label="7"></a>  synchrotron <span class="op">=</span> SynchrotronOperator(nu , BETA_S)</span>
+<span id="cb11-8"><a aria-label="8"></a></span>
+<span id="cb11-9"><a aria-label="9"></a>  mixed_sed <span class="op">=</span> BlockRowOperator({</span>
+<span id="cb11-10"><a aria-label="10"></a>          <span class="st">'cmb'</span>: cmb,</span>
+<span id="cb11-11"><a aria-label="11"></a>          <span class="st">'dust'</span>: dust,</span>
+<span id="cb11-12"><a aria-label="12"></a>          <span class="st">'synchrotron'</span>: synchrotron,</span>
+<span id="cb11-13"><a aria-label="13"></a>      })</span>
+<span id="cb11-14"><a aria-label="14"></a>  <span class="cf">return</span> mixed_sed</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </div><div class="column" style="width:50%;">
 <div class="fragment" data-fragment-index="2">
 <h4 id="trivial-construction-of-a-spectral-likelihood-functions">Trivial construction of a spectral likelihood functions</h4>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb12"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb12-1"><a></a><span class="im">import</span> jax</span>
-<span id="cb12-2"><a></a></span>
-<span id="cb12-3"><a></a><span class="at">@jax.jit</span></span>
-<span id="cb12-4"><a></a><span class="kw">def</span> negative_log_prob(params, d):</span>
-<span id="cb12-5"><a></a>  A <span class="op">=</span> make_A(params[<span class="st">'TEMP_D'</span>], </span>
-<span id="cb12-6"><a></a>             params[<span class="st">'BETA_D'</span>], </span>
-<span id="cb12-7"><a></a>             params[<span class="st">'BETA_S'</span>])</span>
-<span id="cb12-8"><a></a></span>
-<span id="cb12-9"><a></a>  x <span class="op">=</span> (A.T <span class="op">@</span> invN)(d)</span>
-<span id="cb12-10"><a></a>  l <span class="op">=</span> jax.tree.<span class="bu">map</span>(<span class="kw">lambda</span> a, b: a <span class="op">@</span> b, x, (A.T <span class="op">@</span> invN <span class="op">@</span> A).I(x))</span>
-<span id="cb12-11"><a></a>  summed_log_prob <span class="op">=</span> jax.tree.<span class="bu">reduce</span>(operator.add, l)</span>
-<span id="cb12-12"><a></a></span>
-<span id="cb12-13"><a></a>  <span class="cf">return</span> <span class="op">-</span>summed_log_prob</span>
-<span id="cb12-14"><a></a></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb12"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb12-1"><a aria-label="1"></a><span class="im">import</span> jax</span>
+<span id="cb12-2"><a aria-label="2"></a></span>
+<span id="cb12-3"><a aria-label="3"></a><span class="at">@jax.jit</span></span>
+<span id="cb12-4"><a aria-label="4"></a><span class="kw">def</span> negative_log_prob(params, d):</span>
+<span id="cb12-5"><a aria-label="5"></a>  A <span class="op">=</span> make_A(params[<span class="st">'TEMP_D'</span>], </span>
+<span id="cb12-6"><a aria-label="6"></a>             params[<span class="st">'BETA_D'</span>], </span>
+<span id="cb12-7"><a aria-label="7"></a>             params[<span class="st">'BETA_S'</span>])</span>
+<span id="cb12-8"><a aria-label="8"></a></span>
+<span id="cb12-9"><a aria-label="9"></a>  x <span class="op">=</span> (A.T <span class="op">@</span> invN)(d)</span>
+<span id="cb12-10"><a aria-label="10"></a>  l <span class="op">=</span> jax.tree.<span class="bu">map</span>(<span class="kw">lambda</span> a, b: a <span class="op">@</span> b, x, (A.T <span class="op">@</span> invN <span class="op">@</span> A).I(x))</span>
+<span id="cb12-11"><a aria-label="11"></a>  summed_log_prob <span class="op">=</span> jax.tree.<span class="bu">reduce</span>(operator.add, l)</span>
+<span id="cb12-12"><a aria-label="12"></a></span>
+<span id="cb12-13"><a aria-label="13"></a>  <span class="cf">return</span> <span class="op">-</span>summed_log_prob</span>
+<span id="cb12-14"><a aria-label="14"></a></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </div></div>
 <p><br></p>
@@ -1079,11 +1085,12 @@ d_{\text{atm}} = \mathbf{A}(\text{PWV}) \mathbf{P}(w_x, w_y) s_{\text{atm}} + n
 </div>
 </div>
 <ul>
-<li><p>Mixing matrix <span class="math inline">\(\mathbf{A} =
-\begin{bmatrix}
+<li><p>Mixing matrix $ =</p>
+<span class="math display">\[\begin{bmatrix}
   a(\text{PWV}_{1}) &amp; 0 \\
   0 &amp; a(\text{PWV}_{2})
-\end{bmatrix}\)</span></p></li>
+\end{bmatrix}\]</span>
+<p>$</p></li>
 <li><p>Pointing matrix <span class="math inline">\(\mathbf{P} =
 \begin{bmatrix}
   P_{1} \\
@@ -1113,27 +1120,27 @@ d_{\text{atm}} = \mathbf{A}(\text{PWV}) \mathbf{P}(w_x, w_y) s_{\text{atm}} + n
 <section id="atmosphere-decontamination-using-time-domain-component-separation-1" class="slide level2">
 <h2>Atmosphere Decontamination Using Time-Domain Component Separation</h2>
 <h3 id="spectral-likelihood-computation-using-furax">Spectral likelihood computation using FURAX</h3>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb13" data-code-line-numbers="|17-21"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb13-1"><a></a><span class="kw">def</span> average_spectral_likelihood_noise(d_atm, w_vec, PWV):</span>
-<span id="cb13-2"><a></a>    <span class="co"># POINTING matrix (shape: (n_detectors * N_obs * n_freq) x N_pix)</span></span>
-<span id="cb13-3"><a></a>    P_single_freq <span class="op">=</span> pointing_matrix_single_freq(detector_pointings_t, t_obs, n_detectors, z_atm, d_pix_sim, N_pix_sim, w_vec)</span>
-<span id="cb13-4"><a></a>    P <span class="op">=</span> BlockColumnOperator({‘<span class="dv">93</span>’: P_single_freq, ‘<span class="dv">145</span>’: P_single_freq})</span>
-<span id="cb13-5"><a></a>    <span class="co"># MIXING matrix: (shape: (n_detectors * N_obs * n_freq) x (n_detectors * N_obs * n_freq))</span></span>
-<span id="cb13-6"><a></a>    A_block_structure <span class="op">=</span> StokesIPyTree.structure_for((n_detectors,N_obs))</span>
-<span id="cb13-7"><a></a>    A_93 <span class="op">=</span> HomothetyOperator(atm_emission(PWV, mu_93)<span class="op">/</span>atm_emission(PWV, mu_93), in_structure<span class="op">=</span>A_block_structure)</span>
-<span id="cb13-8"><a></a>    A_145 <span class="op">=</span> HomothetyOperator(atm_emission(PWV, mu_145)<span class="op">/</span>atm_emission(PWV, mu_93), in_structure<span class="op">=</span>A_block_structure)</span>
-<span id="cb13-9"><a></a>    A <span class="op">=</span> BlockDiagonalOperator({‘<span class="dv">93</span>’: A_93, ‘<span class="dv">145</span>’: A_145})</span>
-<span id="cb13-10"><a></a>    <span class="co"># COMPOSITION matrix: mixing matrix @ pointing matrix (shape: (n_detectors * N_obs * n_freq) x N_pix)</span></span>
-<span id="cb13-11"><a></a>    C <span class="op">=</span> A <span class="op">@</span> P</span>
-<span id="cb13-12"><a></a>    <span class="co"># NOISE covariance matrix (shape: (n_det x N_obs x n_freq) x (n_det x N_obs x n_freq))</span></span>
-<span id="cb13-13"><a></a>    N_block_structure <span class="op">=</span> StokesIPyTree.structure_for((n_detectors,N_obs))</span>
-<span id="cb13-14"><a></a>    N_93 <span class="op">=</span> HomothetyOperator(noise_variance_93, in_structure<span class="op">=</span>N_block_structure)</span>
-<span id="cb13-15"><a></a>    N_145 <span class="op">=</span> HomothetyOperator(noise_variance_145, in_structure<span class="op">=</span>N_block_structure)</span>
-<span id="cb13-16"><a></a>    N <span class="op">=</span> BlockDiagonalOperator({‘<span class="dv">93</span>’: N_93, ‘<span class="dv">145</span>’: N_145})</span>
-<span id="cb13-17"><a></a>    <span class="co"># Spectral likelihood computation:</span></span>
-<span id="cb13-18"><a></a>    core_op <span class="op">=</span> (C.T <span class="op">@</span> N.I <span class="op">@</span> C).I</span>
-<span id="cb13-19"><a></a>    full_op <span class="op">=</span> N.I <span class="op">@</span> C <span class="op">@</span> core_op <span class="op">@</span> C.T <span class="op">@</span> N.I</span>
-<span id="cb13-20"><a></a>    S <span class="op">=</span> <span class="op">-</span> StokesIPyTree(d_atm) <span class="op">@</span> StokesIPyTree(full_op(d_atm))</span>
-<span id="cb13-21"><a></a>    <span class="cf">return</span> S</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb13" data-code-line-numbers="|17-21"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb13-1"><a aria-label="1"></a><span class="kw">def</span> average_spectral_likelihood_noise(d_atm, w_vec, PWV):</span>
+<span id="cb13-2"><a aria-label="2"></a>    <span class="co"># POINTING matrix (shape: (n_detectors * N_obs * n_freq) x N_pix)</span></span>
+<span id="cb13-3"><a aria-label="3"></a>    P_single_freq <span class="op">=</span> pointing_matrix_single_freq(detector_pointings_t, t_obs, n_detectors, z_atm, d_pix_sim, N_pix_sim, w_vec)</span>
+<span id="cb13-4"><a aria-label="4"></a>    P <span class="op">=</span> BlockColumnOperator({‘<span class="dv">93</span>’: P_single_freq, ‘<span class="dv">145</span>’: P_single_freq})</span>
+<span id="cb13-5"><a aria-label="5"></a>    <span class="co"># MIXING matrix: (shape: (n_detectors * N_obs * n_freq) x (n_detectors * N_obs * n_freq))</span></span>
+<span id="cb13-6"><a aria-label="6"></a>    A_block_structure <span class="op">=</span> StokesIPyTree.structure_for((n_detectors,N_obs))</span>
+<span id="cb13-7"><a aria-label="7"></a>    A_93 <span class="op">=</span> HomothetyOperator(atm_emission(PWV, mu_93)<span class="op">/</span>atm_emission(PWV, mu_93), in_structure<span class="op">=</span>A_block_structure)</span>
+<span id="cb13-8"><a aria-label="8"></a>    A_145 <span class="op">=</span> HomothetyOperator(atm_emission(PWV, mu_145)<span class="op">/</span>atm_emission(PWV, mu_93), in_structure<span class="op">=</span>A_block_structure)</span>
+<span id="cb13-9"><a aria-label="9"></a>    A <span class="op">=</span> BlockDiagonalOperator({‘<span class="dv">93</span>’: A_93, ‘<span class="dv">145</span>’: A_145})</span>
+<span id="cb13-10"><a aria-label="10"></a>    <span class="co"># COMPOSITION matrix: mixing matrix @ pointing matrix (shape: (n_detectors * N_obs * n_freq) x N_pix)</span></span>
+<span id="cb13-11"><a aria-label="11"></a>    C <span class="op">=</span> A <span class="op">@</span> P</span>
+<span id="cb13-12"><a aria-label="12"></a>    <span class="co"># NOISE covariance matrix (shape: (n_det x N_obs x n_freq) x (n_det x N_obs x n_freq))</span></span>
+<span id="cb13-13"><a aria-label="13"></a>    N_block_structure <span class="op">=</span> StokesIPyTree.structure_for((n_detectors,N_obs))</span>
+<span id="cb13-14"><a aria-label="14"></a>    N_93 <span class="op">=</span> HomothetyOperator(noise_variance_93, in_structure<span class="op">=</span>N_block_structure)</span>
+<span id="cb13-15"><a aria-label="15"></a>    N_145 <span class="op">=</span> HomothetyOperator(noise_variance_145, in_structure<span class="op">=</span>N_block_structure)</span>
+<span id="cb13-16"><a aria-label="16"></a>    N <span class="op">=</span> BlockDiagonalOperator({‘<span class="dv">93</span>’: N_93, ‘<span class="dv">145</span>’: N_145})</span>
+<span id="cb13-17"><a aria-label="17"></a>    <span class="co"># Spectral likelihood computation:</span></span>
+<span id="cb13-18"><a aria-label="18"></a>    core_op <span class="op">=</span> (C.T <span class="op">@</span> N.I <span class="op">@</span> C).I</span>
+<span id="cb13-19"><a aria-label="19"></a>    full_op <span class="op">=</span> N.I <span class="op">@</span> C <span class="op">@</span> core_op <span class="op">@</span> C.T <span class="op">@</span> N.I</span>
+<span id="cb13-20"><a aria-label="20"></a>    S <span class="op">=</span> <span class="op">-</span> StokesIPyTree(d_atm) <span class="op">@</span> StokesIPyTree(full_op(d_atm))</span>
+<span id="cb13-21"><a aria-label="21"></a>    <span class="cf">return</span> S</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="solutionbox">
 <div class="solutionbox-body" style="font-size: 18px;">
 <ul>
@@ -1211,7 +1218,7 @@ for 22,500 different combinations of <span class="math inline">\((w_x, w_y)\)</s
 'autoAnimateDuration': 1,
 'autoAnimateUnmatched': true,
 'jumpToSlide': true,
-'menu': {"side":"left","useTextContentForMissingTitles":true,"markers":false,"loadIcons":false,"custom":[{"title":"Tools","icon":"<i class=\"fas fa-gear\"></i>","content":"<ul class=\"slide-menu-items\">\n<li class=\"slide-tool-item active\" data-item=\"0\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.fullscreen(event)\"><kbd>f</kbd> Fullscreen</a></li>\n<li class=\"slide-tool-item\" data-item=\"1\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.speakerMode(event)\"><kbd>s</kbd> Speaker View</a></li>\n<li class=\"slide-tool-item\" data-item=\"2\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.overview(event)\"><kbd>o</kbd> Slide Overview</a></li>\n<li class=\"slide-tool-item\" data-item=\"3\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.togglePdfExport(event)\"><kbd>e</kbd> PDF Export Mode</a></li>\n<li class=\"slide-tool-item\" data-item=\"4\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.toggleScrollView(event)\"><kbd>r</kbd> Scroll View Mode</a></li>\n<li class=\"slide-tool-item\" data-item=\"5\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.keyboardHelp(event)\"><kbd>?</kbd> Keyboard Help</a></li>\n</ul>"}],"openButton":true},
+'menu': {"side":"left","useTextContentForMissingTitles":true,"markers":false,"loadIcons":false,"custom":[{"title":"Tools","icon":"\u003ci class=\"fas fa-gear\">\u003c/i>","content":"\u003cul class=\"slide-menu-items\">\n\u003cli class=\"slide-tool-item active\" data-item=\"0\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.fullscreen(event)\">\u003ckbd>f\u003c/kbd> Fullscreen\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"1\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.speakerMode(event)\">\u003ckbd>s\u003c/kbd> Speaker View\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"2\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.overview(event)\">\u003ckbd>o\u003c/kbd> Slide Overview\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"3\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.togglePdfExport(event)\">\u003ckbd>e\u003c/kbd> PDF Export Mode\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"4\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.toggleScrollView(event)\">\u003ckbd>r\u003c/kbd> Scroll View Mode\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"5\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.keyboardHelp(event)\">\u003ckbd>?\u003c/kbd> Keyboard Help\u003c/a>\u003c/li>\n\u003c/ul>"}],"openButton":true,"openButtonLabel":"Slide menu"},
 'smaller': false,
  
         // Display controls in the bottom right corner
@@ -1466,7 +1473,8 @@ for 22,500 different combinations of <span class="math inline">\((w_x, w_y)\)</s
               return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
           }
           // Inspect non-navigation links and adorn them if external
-         var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+          window.quartoDecorateExternalLinks = function (root) {
+         var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
           for (var i=0; i<links.length; i++) {
             const link = links[i];
             if (!isInternal(link.href)) {
@@ -1475,8 +1483,69 @@ for 22,500 different combinations of <span class="math inline">\((w_x, w_y)\)</s
               if (link.dataset.originalHref !== undefined) {
                 link.href = link.dataset.originalHref;
               }
+              if (!link.classList.contains('no-external-icon')) {
+              }
             }
           }
+          };
+          window.quartoDecorateExternalLinks(window.document);
+        // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+        // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+        const hideOnEscAndFocusOut = {
+          name: 'hideOnEscAndFocusOut',
+          defaultValue: true,
+          fn(instance) {
+            const dismiss = () => {
+              // A show scheduled by the trigger delay would otherwise reopen it
+              instance.clearDelayTimeouts();
+              instance.hide();
+            };
+            const onKeyDown = (event) => {
+              if (event.key !== 'Escape') {
+                return;
+              }
+              // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+              // except an open reveal.js slide menu, which Esc should close too.
+              // The menu handles keys only when its keyboard option is on.
+              const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+                window.Reveal.getConfig().menu?.keyboard !== false;
+              if (!menuHandlesEsc) {
+                event.stopPropagation();
+              }
+              if (instance.popper.contains(window.document.activeElement)) {
+                // Disabled while refocusing so the focus trigger does not reopen it
+                instance.disable();
+                instance.reference.focus();
+                instance.enable();
+              }
+              dismiss();
+            };
+            const onFocusOut = (event) => {
+              const target = event.relatedTarget;
+              if (target && !instance.reference.contains(target) &&
+                  !instance.popper.contains(target)) {
+                dismiss();
+              }
+            };
+            // On the trigger too: a click trigger (code-annotations: select) has no
+            // blur handling. Attached for the instance's lifetime so leaving the
+            // trigger also cancels a show still pending on the trigger delay.
+            instance.reference.addEventListener('focusout', onFocusOut);
+            return {
+              onShow() {
+                window.document.addEventListener('keydown', onKeyDown, true);
+                instance.popper.addEventListener('focusout', onFocusOut);
+              },
+              onHide() {
+                window.document.removeEventListener('keydown', onKeyDown, true);
+                instance.popper.removeEventListener('focusout', onFocusOut);
+              },
+              onDestroy() {
+                instance.reference.removeEventListener('focusout', onFocusOut);
+              },
+            };
+          },
+        };
         function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
           const config = {
             allowHTML: true,
@@ -1490,6 +1559,7 @@ for 22,500 different combinations of <span class="math inline">\((w_x, w_y)\)</s
             interactiveBorder: 10,
             theme: 'light-border',
             placement: 'bottom-start',
+            plugins: [hideOnEscAndFocusOut],
           };
           if (contentFn) {
             config.content = contentFn;

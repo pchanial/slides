@@ -158,7 +158,7 @@
     "href": "2024-gdr-cophy/index.html#atmosphere-decontamination-using-time-domain-component-separation",
     "title": "FURAX: a modular JAX toolbox for solving inverse problems in science",
     "section": "Atmosphere Decontamination Using Time-Domain Component Separation",
-    "text": "Atmosphere Decontamination Using Time-Domain Component Separation\nScience Goal\nFor the Simons Observatory, characterize the observed atmospheric template from the recorded time-ordered data to separate the atmosphere from the sky signal we are after.\n\n\n\n\n\n\n\nData Model\nAtmospheric time-ordered data recorded at two frequencies: \\[\nd_{\\text{atm}} = \\mathbf{A}(\\text{PWV}) \\mathbf{P}(w_x, w_y) s_{\\text{atm}} + n\n\\]\n\n\n\nModel Parameters\n\n\n\nWind velocity: \\(\\vec{w} = (w_x, w_y)\\)\nPrecipitable Water Vapour (PWV): ~Amplitude of atmospheric fluctuations.\nEstimate parameters by minimizing the spectral likelihood.\n\n\n\n\nMixing matrix \\(\\mathbf{A} =\n\\begin{bmatrix}\n  a(\\text{PWV}_{1}) & 0 \\\\\n  0 & a(\\text{PWV}_{2})\n\\end{bmatrix}\\)\nPointing matrix \\(\\mathbf{P} =\n\\begin{bmatrix}\n  P_{1} \\\\\n  P_{2}\n\\end{bmatrix}\\)\nAtmospheric template: \\(s_{\\text{atm}}\\)\nNoise: \\(n\\), of covariance matrix \\(\\mathbf{N} =\n\\begin{bmatrix}\n  \\sigma_{1}^{2} & 0 \\\\\n  0 & \\sigma_{2}^{2}\n\\end{bmatrix}\\)\n\nSpectral Likelihood\n\\[\n\\boxed{\n\\langle \\delta \\mathcal{S}_\\text{spec}(w_x, w_y, \\text{PWV} \\mid \\vec{d}_{\\text{atm}}) \\rangle\n= \\vec{d}_{\\text{atm}}^\\top \\cdot \\mathbf{AP}\n\\Big[ (\\mathbf{AP})^\\top \\mathbf{N}^{-1} (\\mathbf{AP}) \\Big]^{-1}\n(\\mathbf{AP})^\\top \\mathbf{N}^{-1} d_{\\text{atm}}\n}\n\\]\n\n\nCredit: Amalia Villarrubia Aguilar"
+    "text": "Atmosphere Decontamination Using Time-Domain Component Separation\nScience Goal\nFor the Simons Observatory, characterize the observed atmospheric template from the recorded time-ordered data to separate the atmosphere from the sky signal we are after.\n\n\n\n\n\n\n\nData Model\nAtmospheric time-ordered data recorded at two frequencies: \\[\nd_{\\text{atm}} = \\mathbf{A}(\\text{PWV}) \\mathbf{P}(w_x, w_y) s_{\\text{atm}} + n\n\\]\n\n\n\nModel Parameters\n\n\n\nWind velocity: \\(\\vec{w} = (w_x, w_y)\\)\nPrecipitable Water Vapour (PWV): ~Amplitude of atmospheric fluctuations.\nEstimate parameters by minimizing the spectral likelihood.\n\n\n\n\nMixing matrix $ =\n\\[\\begin{bmatrix}\n  a(\\text{PWV}_{1}) & 0 \\\\\n  0 & a(\\text{PWV}_{2})\n\\end{bmatrix}\\]\n$\nPointing matrix \\(\\mathbf{P} =\n\\begin{bmatrix}\n  P_{1} \\\\\n  P_{2}\n\\end{bmatrix}\\)\nAtmospheric template: \\(s_{\\text{atm}}\\)\nNoise: \\(n\\), of covariance matrix \\(\\mathbf{N} =\n\\begin{bmatrix}\n  \\sigma_{1}^{2} & 0 \\\\\n  0 & \\sigma_{2}^{2}\n\\end{bmatrix}\\)\n\nSpectral Likelihood\n\\[\n\\boxed{\n\\langle \\delta \\mathcal{S}_\\text{spec}(w_x, w_y, \\text{PWV} \\mid \\vec{d}_{\\text{atm}}) \\rangle\n= \\vec{d}_{\\text{atm}}^\\top \\cdot \\mathbf{AP}\n\\Big[ (\\mathbf{AP})^\\top \\mathbf{N}^{-1} (\\mathbf{AP}) \\Big]^{-1}\n(\\mathbf{AP})^\\top \\mathbf{N}^{-1} d_{\\text{atm}}\n}\n\\]\n\n\nCredit: Amalia Villarrubia Aguilar"
   },
   {
     "objectID": "2024-gdr-cophy/index.html#atmosphere-decontamination-using-time-domain-component-separation-1",
@@ -173,20 +173,6 @@
     "title": "FURAX: a modular JAX toolbox for solving inverse problems in science",
     "section": "Atmosphere Decontamination Using Time-Domain Component Separation",
     "text": "Atmosphere Decontamination Using Time-Domain Component Separation\n\nSpectral likelihood minimization\n\n\n\n\n\nSpectral likelihood gridding\n\n\n\n \n\n\nGridding process\n\n\n➜ This spectral likelihood is minimised through gridding: we compute \\(\\langle \\delta \\mathcal{S}_\\text{spec}(w_x, w_y \\mid \\text{PWV}_{\\text{sim}}) \\rangle\\)\nfor 22,500 different combinations of \\((w_x, w_y)\\).\n\n\n\n\nCredit: Amalia Villarrubia Aguilar"
-  },
-  {
-    "objectID": "index.html",
-    "href": "index.html",
-    "title": "Pierre’s slides",
-    "section": "",
-    "text": "FURAX - GDR COPHY 2024\nFURAX - CMB France 2025"
-  },
-  {
-    "objectID": "index.html#presentations",
-    "href": "index.html#presentations",
-    "title": "Pierre’s slides",
-    "section": "",
-    "text": "FURAX - GDR COPHY 2024\nFURAX - CMB France 2025"
   },
   {
     "objectID": "2025-cmb-france/index.html#furax-library",
@@ -306,5 +292,19 @@
     "title": "FURAX: a modular JAX toolbox for solving inverse problems in science",
     "section": "Next steps",
     "text": "Next steps\n  \n\nFull processing of several observations using padding\nDistribution of the processing on several GPUs\nBecause of Furax genericity, it could be applied to other experiments (QUBIC, LiteBIRD, SPT, BICEP, POLARYS, FOSSIL, …?)"
+  },
+  {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "Pierre’s slides",
+    "section": "",
+    "text": "FURAX - GDR COPHY 2024\nFURAX - CMB France 2025"
+  },
+  {
+    "objectID": "index.html#presentations",
+    "href": "index.html#presentations",
+    "title": "Pierre’s slides",
+    "section": "",
+    "text": "FURAX - GDR COPHY 2024\nFURAX - CMB France 2025"
   }
 ]

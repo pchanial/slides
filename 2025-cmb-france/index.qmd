@@ -30,7 +30,7 @@ logo1 : '
   <img src="assets/scipol/trombinoscope-2.png" style="width: 40%;"/>
 </div>
 <div style="display: flex; justify-content: space-around; align-items: center; layout-valign="middle">
-  <img src="assets/Logos/Furax_logo_transparent.png" style="width: 25%;"/>
+  <img src="assets/Logos/furax_logo.svg" style="width: 19%;"/>
   <img src="assets/Logos/JaxLogo.png" style="width: 15%;"/>
   <img src="assets/Logos/Python.png" style="width: 20%;"/>
   <img src="assets/Logos/APC.png" style="width: 15%;"/>
